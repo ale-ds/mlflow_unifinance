@@ -1,0 +1,30 @@
+columns_to_use:
+  - target
+  - TaxaDeUtilizacaoDeLinhasNaoGarantidas
+  - Idade
+  - NumeroDeVezes30-59DiasAtrasoNaoPior
+  - TaxaDeEndividamento
+  - RendaMensal
+  - NumeroDeLinhasDeCreditoEEmprestimosAbertos
+  - NumeroDeVezes90DiasAtraso
+  - NumeroDeEmprestimosOuLinhasImobiliarias
+  - NumeroDeVezes60-89DiasAtrasoNaoPior
+  - NumeroDeDependentes
+
+train_dateset_name: 'train.csv'
+test_dateset_name: 'test.csv'
+target_name: 'target'
+test_size: 0.33
+random_state: 42
+model_name: 'model.joblib'
+
+imputer_pipeline:
+  imputation_method: 'median'
+  variables:
+    - RendaMensal
+    - NumeroDeDependentes
+
+discretizer_pipeline:
+  variables:
+    - TaxaDeUtilizacaoDeLinhasNaoGarantidas
+    - RendaMensal
